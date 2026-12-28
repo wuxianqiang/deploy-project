@@ -1,0 +1,8 @@
+**/target/
+**/.idea/
+*.iml
+.env
+/deploy-server/workspace/
+/workspace/
+
+**/.attach_pid*

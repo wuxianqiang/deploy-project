@@ -1,0 +1,29 @@
+server:
+  # 第一版仅针对受信任的本地管理员，未接入鉴权。
+  address: ${DEPLOY_BIND_ADDRESS:127.0.0.1}
+  port: ${DEPLOY_PORT:8080}
+spring:
+  datasource:
+    url: ${DEPLOY_DATABASE_URL:jdbc:postgresql://localhost:5432/deploy}
+    username: ${DEPLOY_DATABASE_USER:deploy}
+    password: ${DEPLOY_DATABASE_PASSWORD:deploy}
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+deploy:
+  workspace-root: ${DEPLOY_WORKSPACE_ROOT:./workspace}
+  allowed-git-hosts: ${DEPLOY_ALLOWED_GIT_HOSTS:github.com}
+  node-image: ${DEPLOY_NODE_IMAGE:node:22-bookworm}
+  command-timeout: ${DEPLOY_COMMAND_TIMEOUT:15m}
+  workers: ${DEPLOY_WORKERS:2}
+  queue-capacity: ${DEPLOY_QUEUE_CAPACITY:20}
+  max-artifact-bytes: ${DEPLOY_MAX_ARTIFACT_BYTES:536870912}
+  minio:
+    endpoint: ${DEPLOY_MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${DEPLOY_MINIO_ACCESS_KEY:admin}
+    secret-key: ${DEPLOY_MINIO_SECRET_KEY:password}
+    bucket: ${DEPLOY_MINIO_BUCKET:deploy-artifacts}
